@@ -18,12 +18,16 @@
       --line-grey: #AAAAAA;
       --surface-light: #F5F5F5;
       --border-light: #E0E0E0;
+      --star-active: #F5A623;
+      --star-idle: #D0D7DE;
       --nav-red: #C62828;
       --nav-red-hover: #A81E1E;
       --nav-red-active: #8E1717;
       --error-bg: #FFF5F5;
       --error-border: #E57373;
       --error-text: #B71C1C;
+      --success-bg: #E8F5E9;
+      --success-text: #1B5E20;
       --radius-btn: 14px;
       --radius-card: 10px;
       --max-width: 760px;
@@ -591,8 +595,157 @@
       color: var(--cyan-active);
     }
 
+    /* Rating & Feedback Card */
+    .feedback-card {
+      margin-top: 24px;
+      padding: 20px 16px;
+      background-color: var(--surface-light);
+      border: 1px solid var(--border-light);
+      border-top: 3px solid var(--cyan);
+      border-radius: var(--radius-card);
+    }
+
+    .feedback-heading {
+      margin: 0 0 4px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .feedback-sub {
+      margin: 0 0 14px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .star-rating-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .star-btn {
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      background-color: var(--white);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .star-btn:hover {
+      border-color: var(--star-active);
+      background-color: #FFFDF7;
+    }
+
+    .star-btn:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 2px;
+    }
+
+    .star-btn svg {
+      width: 26px;
+      height: 26px;
+      fill: var(--star-idle);
+      stroke: var(--star-idle);
+      stroke-width: 1.5;
+      transition: fill 0.15s ease, stroke 0.15s ease;
+    }
+
+    .star-btn.is-filled svg {
+      fill: var(--star-active);
+      stroke: var(--star-active);
+    }
+
+    .star-rating-label {
+      margin-left: 6px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .feedback-field {
+      margin-bottom: 12px;
+    }
+
+    .feedback-field label {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .feedback-textarea {
+      width: 100%;
+      min-height: 92px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      background-color: var(--white);
+      color: var(--text-main);
+      font-size: 0.94rem;
+      font-family: inherit;
+      resize: vertical;
+    }
+
+    .feedback-textarea:focus {
+      outline: 2px solid var(--cyan-tint);
+      border-color: var(--cyan);
+    }
+
+    .feedback-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .feedback-submit-btn {
+      min-height: 42px;
+      padding: 10px 18px;
+      border: 1px solid var(--cyan);
+      border-radius: 10px;
+      background-color: var(--cyan);
+      color: var(--white);
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .feedback-submit-btn:hover:not(:disabled) {
+      background-color: var(--cyan-hover);
+      border-color: var(--cyan-hover);
+    }
+
+    .feedback-submit-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .feedback-status {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .feedback-status.is-error {
+      color: var(--error-text);
+    }
+
+    .feedback-status.is-success {
+      color: var(--success-text);
+    }
+
     .site-footer {
-      margin-top: 32px;
+      margin-top: 24px;
       padding-top: 16px;
       border-top: 1px solid var(--border-light);
       text-align: center;
@@ -628,6 +781,11 @@
 
       .tutorial-title {
         font-size: 1.05rem;
+      }
+
+      .star-btn {
+        width: 40px;
+        height: 40px;
       }
     }
   </style>
@@ -880,6 +1038,58 @@
           </div>
         </section>
       </div>
+
+      <!-- User Rating & Optional Message -->
+      <section class="feedback-card" aria-label="Rate Kasuu Network and Send Feedback">
+        <h2 class="feedback-heading">Rate Your Experience</h2>
+        <p class="feedback-sub">Tap a star from 1 to 5 to fill your rating, then optionally include a message for the admin team.</p>
+
+        <form id="feedbackForm" novalidate>
+          <div class="star-rating-row" id="starRatingRow" role="radiogroup" aria-label="Star rating from 1 to 5">
+            <button type="button" class="star-btn" data-rating="1" role="radio" aria-checked="false" aria-label="1 star">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <polygon points="12 2.5 14.95 8.48 21.55 9.44 16.77 14.1 17.9 20.68 12 17.57 6.1 20.68 7.23 14.1 2.45 9.44 9.05 8.48 12 2.5"></polygon>
+              </svg>
+            </button>
+            <button type="button" class="star-btn" data-rating="2" role="radio" aria-checked="false" aria-label="2 stars">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <polygon points="12 2.5 14.95 8.48 21.55 9.44 16.77 14.1 17.9 20.68 12 17.57 6.1 20.68 7.23 14.1 2.45 9.44 9.05 8.48 12 2.5"></polygon>
+              </svg>
+            </button>
+            <button type="button" class="star-btn" data-rating="3" role="radio" aria-checked="false" aria-label="3 stars">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <polygon points="12 2.5 14.95 8.48 21.55 9.44 16.77 14.1 17.9 20.68 12 17.57 6.1 20.68 7.23 14.1 2.45 9.44 9.05 8.48 12 2.5"></polygon>
+              </svg>
+            </button>
+            <button type="button" class="star-btn" data-rating="4" role="radio" aria-checked="false" aria-label="4 stars">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <polygon points="12 2.5 14.95 8.48 21.55 9.44 16.77 14.1 17.9 20.68 12 17.57 6.1 20.68 7.23 14.1 2.45 9.44 9.05 8.48 12 2.5"></polygon>
+              </svg>
+            </button>
+            <button type="button" class="star-btn" data-rating="5" role="radio" aria-checked="false" aria-label="5 stars">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <polygon points="12 2.5 14.95 8.48 21.55 9.44 16.77 14.1 17.9 20.68 12 17.57 6.1 20.68 7.23 14.1 2.45 9.44 9.05 8.48 12 2.5"></polygon>
+              </svg>
+            </button>
+            <span id="starRatingLabel" class="star-rating-label">No rating selected</span>
+          </div>
+
+          <div class="feedback-field">
+            <label for="feedbackMessageInput">Optional Message</label>
+            <textarea
+              id="feedbackMessageInput"
+              class="feedback-textarea"
+              maxlength="1000"
+              placeholder="Write a suggestion, question, or comment (optional)..."
+            ></textarea>
+          </div>
+
+          <div class="feedback-footer">
+            <button type="submit" id="btnSendFeedback" class="feedback-submit-btn">Send Feedback</button>
+            <span id="feedbackStatus" class="feedback-status" role="status" aria-live="polite"></span>
+          </div>
+        </form>
+      </section>
     </main>
 
     <!-- G. Footer -->
@@ -890,7 +1100,14 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
-    import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
+    import {
+      getDatabase,
+      ref,
+      onValue,
+      push,
+      set,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
 
     /* =====================================================================
        9. Tutorial configuration array & Firebase Realtime Database setup
@@ -911,6 +1128,7 @@
     const PATH_TUTORIALS = "tutorials";
     const PATH_ABOUT = "aboutCompany";
     const PATH_SETTINGS = "siteSettings";
+    const PATH_FEEDBACK = "userFeedback";
 
     const DEFAULT_CONTACTS = {
       website: "",
@@ -987,6 +1205,12 @@
       aboutPhilosophyText: document.getElementById("aboutPhilosophyText"),
       aboutTerms: document.getElementById("aboutTerms"),
       contactList: document.getElementById("contactList"),
+      starButtons: Array.from(document.querySelectorAll(".star-btn")),
+      starRatingLabel: document.getElementById("starRatingLabel"),
+      feedbackForm: document.getElementById("feedbackForm"),
+      feedbackMessageInput: document.getElementById("feedbackMessageInput"),
+      btnSendFeedback: document.getElementById("btnSendFeedback"),
+      feedbackStatus: document.getElementById("feedbackStatus"),
       copyrightYear: document.getElementById("copyrightYear")
     };
 
@@ -999,7 +1223,7 @@
       suggestionIndex: 0,
       suggestionTimerId: null,
       isUserTyping: false,
-      hasLoadedTutorials: false
+      rating: 0
     };
 
     function extractYouTubeId(rawValue) {
@@ -1379,6 +1603,25 @@
       }
     }
 
+    /* Star rating & feedback submission */
+    function setStarRating(value) {
+      state.rating = value;
+      elements.starButtons.forEach((btn) => {
+        const starVal = Number(btn.dataset.rating);
+        const filled = starVal <= value;
+        btn.classList.toggle("is-filled", filled);
+        btn.setAttribute("aria-checked", String(starVal === value));
+      });
+      elements.starRatingLabel.textContent = value > 0
+        ? `${value} of 5 ${value === 1 ? "star" : "stars"}`
+        : "No rating selected";
+    }
+
+    function setFeedbackStatus(type, message) {
+      elements.feedbackStatus.textContent = message;
+      elements.feedbackStatus.className = "feedback-status" + (type ? ` is-${type}` : "");
+    }
+
     /* Firebase listeners */
     function initFirebaseListeners() {
       onValue(
@@ -1387,7 +1630,6 @@
           const val = snapshot.val();
           const parsed = normalizeTutorials(val);
           state.tutorials = parsed.length ? parsed : (val ? [] : DEFAULT_TUTORIALS.slice());
-          state.hasLoadedTutorials = true;
           elements.syncStatus.textContent = "Live updates connected";
 
           if (state.currentIndex >= state.tutorials.length) {
@@ -1399,7 +1641,6 @@
           }
         },
         () => {
-          state.hasLoadedTutorials = true;
           elements.syncStatus.textContent = "Offline fallback active";
         }
       );
@@ -1467,6 +1708,44 @@
 
       elements.youtubePlayerFrame.addEventListener("error", () => {
         showVideoError("The embedded YouTube player could not load this video.");
+      });
+
+      elements.starButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const value = Number(btn.dataset.rating);
+          if (Number.isInteger(value) && value >= 1 && value <= 5) {
+            setStarRating(value);
+            setFeedbackStatus("", "");
+          }
+        });
+      });
+
+      elements.feedbackForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        if (state.rating < 1 || state.rating > 5) {
+          setFeedbackStatus("error", "Please select a star rating from 1 to 5 first.");
+          return;
+        }
+
+        const message = elements.feedbackMessageInput.value.trim();
+        elements.btnSendFeedback.disabled = true;
+        setFeedbackStatus("", "Sending feedback...");
+
+        try {
+          const entryRef = push(ref(database, PATH_FEEDBACK));
+          await set(entryRef, {
+            rating: state.rating,
+            message,
+            createdAt: serverTimestamp()
+          });
+          setStarRating(0);
+          elements.feedbackMessageInput.value = "";
+          setFeedbackStatus("success", "Thank you. Your rating and message have been sent.");
+        } catch (err) {
+          setFeedbackStatus("error", `Could not send feedback: ${err.message}`);
+        } finally {
+          elements.btnSendFeedback.disabled = false;
+        }
       });
     }
 
