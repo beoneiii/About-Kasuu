@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- 1. HTML document configuration -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kasuu Network — Tutorial &amp; Company Information Centre</title>
+  <style>
+    /* 7. CSS variables and global styles */
+    :root {
+      --cyan: #08C4DF;
+      --cyan-hover: #06AEC7;
+      --cyan-active: #0596AC;
+      --cyan-tint: #E8F9FC;
+      --white: #FFFFFF;
+      --text-main: #333333;
+      --text-secondary: #777777;
+      --line-grey: #AAAAAA;
+      --surface-light: #F5F5F5;
+      --border-light: #E0E0E0;
+      --nav-red: #C62828;
+      --nav-red-hover: #A81E1E;
+      --nav-red-active: #8E1717;
+      --error-bg: #FFF5F5;
+      --error-border: #E57373;
+      --error-text: #B71C1C;
+      --radius-btn: 14px;
+      --radius-card: 10px;
+      --max-width: 760px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--white);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .page-shell {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 28px 18px 40px;
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .page-header h1 {
+      margin: 0 0 6px;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: 0.02em;
+    }
+
+    .page-header p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .sync-status {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    /* Main screen primary options */
+    .primary-option-group {
+      margin-bottom: 18px;
+    }
+
+    .primary-btn {
+      width: 100%;
+      min-height: 128px;
+      padding: 20px 22px;
+      border: 1px solid var(--cyan);
+      border-radius: var(--radius-btn);
+      background-color: var(--cyan);
+      color: var(--white);
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      text-align: left;
+      transition: background-color 0.15s ease, border-color 0.15s ease, min-height 0.15s ease, padding 0.15s ease;
+    }
+
+    .primary-btn:hover {
+      background-color: var(--cyan-hover);
+      border-color: var(--cyan-hover);
+    }
+
+    .primary-btn:active {
+      background-color: var(--cyan-active);
+      border-color: var(--cyan-active);
+    }
+
+    .primary-btn:focus-visible {
+      outline: 2px solid var(--text-main);
+      outline-offset: 2px;
+    }
+
+    .primary-btn-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .primary-btn-sub {
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .primary-btn-indicator {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background-color: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .primary-btn-indicator svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--white);
+      fill: none;
+      stroke-width: 2.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: transform 0.15s ease;
+    }
+
+    .primary-btn[aria-expanded="true"] .primary-btn-indicator svg {
+      transform: rotate(180deg);
+    }
+
+    /* Compact state when expanded (other option stays large) */
+    .primary-option-group.is-expanded .primary-btn {
+      min-height: 60px;
+      padding: 12px 18px;
+      font-size: 1.05rem;
+    }
+
+    .primary-option-group.is-expanded .primary-btn-sub {
+      display: none;
+    }
+
+    /* Subtle flat divider pill beneath each button */
+    .option-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .option-divider::before,
+    .option-divider::after {
+      content: "";
+      flex: 1;
+      max-width: 96px;
+      height: 1px;
+      background-color: var(--border-light);
+    }
+
+    .option-divider span {
+      width: 28px;
+      height: 4px;
+      border-radius: 999px;
+      background-color: var(--cyan-tint);
+      border: 1px solid var(--cyan);
+    }
+
+    /* Expandable sections */
+    .section-panel {
+      display: none;
+      margin-top: 12px;
+      padding: 20px 16px 22px;
+      background-color: var(--white);
+      border: 1px solid var(--cyan);
+      border-radius: var(--radius-card);
+    }
+
+    .section-panel.is-open {
+      display: block;
+    }
+
+    /* Tutorial Search */
+    .search-wrapper {
+      position: relative;
+      margin-bottom: 18px;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--cyan);
+      border-radius: 999px;
+      background-color: var(--white);
+      padding: 2px 6px 2px 16px;
+    }
+
+    .search-box:focus-within {
+      outline: 2px solid var(--cyan-tint);
+      border-color: var(--cyan-active);
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 0;
+      height: 44px;
+      border: 0;
+      background: transparent;
+      color: var(--text-main);
+      font-size: 0.96rem;
+      outline: none;
+    }
+
+    .search-clear-btn {
+      display: none;
+      min-height: 36px;
+      padding: 0 12px;
+      border: 1px solid var(--border-light);
+      border-radius: 999px;
+      background-color: var(--surface-light);
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .search-clear-btn.is-visible {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-clear-btn:hover {
+      background-color: var(--cyan-tint);
+      color: var(--text-main);
+    }
+
+    .search-results {
+      display: none;
+      margin-top: 8px;
+      border: 1px solid var(--cyan);
+      border-radius: var(--radius-card);
+      background-color: var(--white);
+      max-height: 260px;
+      overflow-y: auto;
+    }
+
+    .search-results.is-open {
+      display: block;
+    }
+
+    .search-result-item {
+      width: 100%;
+      padding: 11px 14px;
+      border: 0;
+      border-bottom: 1px solid var(--border-light);
+      background-color: var(--white);
+      color: var(--text-main);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .search-result-item:last-child {
+      border-bottom: 0;
+    }
+
+    .search-result-item:hover,
+    .search-result-item.is-selected {
+      background-color: var(--cyan-tint);
+    }
+
+    .search-result-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .search-result-meta {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .search-empty {
+      padding: 14px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      text-align: center;
+    }
+
+    /* Tutorial title */
+    .tutorial-title {
+      margin: 0 0 14px;
+      text-align: center;
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--text-main);
+      word-wrap: break-word;
+    }
+
+    .tutorial-category-label {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    /* 5. Tutorial video container & side navigation */
+    .video-stage {
+      display: grid;
+      grid-template-columns: 48px minmax(0, 1fr) 48px;
+      align-items: stretch;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .side-nav-btn {
+      width: 48px;
+      min-height: 120px;
+      padding: 0;
+      border: 1px solid var(--nav-red);
+      border-radius: var(--radius-card);
+      background-color: var(--nav-red);
+      color: var(--white);
+      font-size: 1.35rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease;
+    }
+
+    .side-nav-btn:hover:not(:disabled) {
+      background-color: var(--nav-red-hover);
+    }
+
+    .side-nav-btn:active:not(:disabled) {
+      background-color: var(--nav-red-active);
+    }
+
+    .side-nav-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .video-frame-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background-color: var(--surface-light);
+      border: 1px solid var(--cyan);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+    }
+
+    .video-frame-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-error-box {
+      display: none;
+      position: absolute;
+      inset: 0;
+      padding: 18px;
+      background-color: var(--error-bg);
+      color: var(--error-text);
+      font-size: 0.92rem;
+      text-align: center;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .video-error-box.is-visible {
+      display: flex;
+    }
+
+    /* 6. Tutorial descriptions */
+    .tutorial-description {
+      margin: 0 0 14px;
+      padding: 12px 14px;
+      background-color: var(--surface-light);
+      border-left: 3px solid var(--cyan);
+      border-radius: 0 var(--radius-card) var(--radius-card) 0;
+      font-size: 0.94rem;
+      color: var(--text-main);
+      word-wrap: break-word;
+      white-space: pre-line;
+    }
+
+    .tutorial-meta-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .tutorial-counter {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .youtube-link-btn {
+      display: inline-block;
+      padding: 6px 2px;
+      border: 0;
+      background: transparent;
+      color: var(--cyan);
+      font-size: 0.94rem;
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .youtube-link-btn:hover {
+      color: var(--cyan-active);
+    }
+
+    /* About Kasuu Network Inc */
+    .about-block {
+      margin-bottom: 20px;
+    }
+
+    .about-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .about-company-name {
+      margin: 0 0 4px;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--cyan);
+      letter-spacing: 0.02em;
+    }
+
+    .about-subtitle {
+      margin: 0 0 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .about-heading {
+      margin: 0 0 8px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--border-light);
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--cyan);
+    }
+
+    .about-text {
+      margin: 0 0 10px;
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      white-space: pre-line;
+    }
+
+    .about-text:last-child {
+      margin-bottom: 0;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .service-card {
+      padding: 14px;
+      background-color: var(--surface-light);
+      border: 1px solid var(--border-light);
+      border-top: 3px solid var(--cyan);
+      border-radius: var(--radius-card);
+    }
+
+    .service-card h4 {
+      margin: 0 0 8px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .service-card ul {
+      margin: 0 0 8px;
+      padding-left: 18px;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .service-status {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background-color: var(--cyan-tint);
+      color: var(--cyan-active);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .philosophy-quote {
+      margin: 0 0 10px;
+      padding: 14px 16px;
+      background-color: var(--cyan-tint);
+      border-left: 4px solid var(--cyan);
+      border-radius: 0 var(--radius-card) var(--radius-card) 0;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .terms-box {
+      padding: 14px;
+      background-color: var(--surface-light);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-card);
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      white-space: pre-line;
+    }
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .contact-item {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .contact-label {
+      font-weight: 700;
+      color: var(--text-main);
+      min-width: 110px;
+    }
+
+    .contact-link {
+      color: var(--cyan);
+      font-weight: 600;
+      text-decoration: underline;
+      word-break: break-word;
+    }
+
+    .contact-link:hover {
+      color: var(--cyan-active);
+    }
+
+    .site-footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-light);
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    /* 8. Responsive CSS */
+    @media (max-width: 520px) {
+      .page-shell {
+        padding: 20px 12px 32px;
+      }
+
+      .primary-btn {
+        min-height: 114px;
+        font-size: 1.06rem;
+      }
+
+      .primary-option-group.is-expanded .primary-btn {
+        min-height: 56px;
+        font-size: 0.98rem;
+      }
+
+      .video-stage {
+        grid-template-columns: 40px minmax(0, 1fr) 40px;
+        gap: 6px;
+      }
+
+      .side-nav-btn {
+        width: 40px;
+        font-size: 1.2rem;
+      }
+
+      .tutorial-title {
+        font-size: 1.05rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="page-header">
+      <h1>Kasuu Network Information Centre</h1>
+      <p>Tutorials, product guidance, and company information</p>
+      <div id="syncStatus" class="sync-status" role="status" aria-live="polite">Loading live configuration...</div>
+    </header>
+
+    <!-- 2. Main screen -->
+    <main id="mainScreen">
+      <!-- Option 1: How To Use Kasuu App -->
+      <div class="primary-option-group" id="groupTutorials">
+        <button
+          type="button"
+          id="btnToggleTutorials"
+          class="primary-btn"
+          aria-expanded="false"
+          aria-controls="tutorialSection"
+        >
+          <span class="primary-btn-copy">
+            <span>How To Use Kasuu App</span>
+            <span class="primary-btn-sub">Searchable video guides, reports, and setup</span>
+          </span>
+          <span class="primary-btn-indicator" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </span>
+        </button>
+        <div class="option-divider" aria-hidden="true"><span></span></div>
+
+        <!-- 3. How To Use Kasuu section -->
+        <section
+          id="tutorialSection"
+          class="section-panel"
+          aria-label="How To Use Kasuu App Tutorial Library"
+        >
+          <!-- A. Tutorial search bar -->
+          <div class="search-wrapper">
+            <div class="search-box">
+              <label for="tutorialSearchInput" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">
+                Search tutorials
+              </label>
+              <input
+                type="search"
+                id="tutorialSearchInput"
+                class="search-input"
+                autocomplete="off"
+                aria-autocomplete="list"
+                aria-controls="tutorialSearchResults"
+              />
+              <button
+                type="button"
+                id="clearSearchBtn"
+                class="search-clear-btn"
+                aria-label="Clear search"
+              >
+                Clear
+              </button>
+            </div>
+            <div
+              id="tutorialSearchResults"
+              class="search-results"
+              role="listbox"
+              aria-label="Matching tutorials"
+            ></div>
+          </div>
+
+          <!-- B. Tutorial title -->
+          <h2 id="tutorialTitle" class="tutorial-title">
+            No tutorial selected
+            <span id="tutorialCategory" class="tutorial-category-label"></span>
+          </h2>
+
+          <!-- 5. Tutorial video container + left/right red navigation -->
+          <div class="video-stage">
+            <button
+              type="button"
+              id="prevTutorialBtn"
+              class="side-nav-btn"
+              aria-label="Previous tutorial"
+              title="Previous tutorial"
+            >
+              &#9664;
+            </button>
+
+            <div class="video-frame-wrap" id="videoFrameWrap">
+              <iframe
+                id="youtubePlayerFrame"
+                title="Kasuu Tutorial Video Player"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen
+              ></iframe>
+              <div id="videoErrorBox" class="video-error-box" role="alert">
+                <strong>Unable to load tutorial video</strong>
+                <span id="videoErrorText">Check your internet connection or tutorial video configuration.</span>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              id="nextTutorialBtn"
+              class="side-nav-btn"
+              aria-label="Next tutorial"
+              title="Next tutorial"
+            >
+              &#9654;
+            </button>
+          </div>
+
+          <!-- 6. Tutorial descriptions -->
+          <p id="tutorialDescription" class="tutorial-description">
+            Select or search for a tutorial to view its description.
+          </p>
+
+          <!-- F. YouTube channel or playlist link -->
+          <div class="tutorial-meta-footer">
+            <span id="tutorialCounter" class="tutorial-counter">0 of 0 tutorials</span>
+            <button
+              type="button"
+              id="youtubeDestinationBtn"
+              class="youtube-link-btn"
+            >
+              Click Here To Visit YouTube For Advanced Tutorials
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <!-- Option 2: About Kasuu Network Inc -->
+      <div class="primary-option-group" id="groupAbout">
+        <button
+          type="button"
+          id="btnToggleAbout"
+          class="primary-btn"
+          aria-expanded="false"
+          aria-controls="aboutSection"
+        >
+          <span class="primary-btn-copy">
+            <span>About Kasuu Network Inc</span>
+            <span class="primary-btn-sub">Mission, vision, services, terms, and contact</span>
+          </span>
+          <span class="primary-btn-indicator" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </span>
+        </button>
+        <div class="option-divider" aria-hidden="true"><span></span></div>
+
+        <!-- 4. About Kasuu section -->
+        <section
+          id="aboutSection"
+          class="section-panel"
+          aria-label="About Kasuu Network Inc"
+        >
+          <!-- A. Company identity -->
+          <div class="about-block">
+            <h2 class="about-company-name" id="aboutCompanyName">KASUU NETWORK INC.</h2>
+            <p class="about-subtitle" id="aboutSubtitle">Making Digital Business Management Simpler.</p>
+            <p class="about-text" id="aboutIntro1">
+              Kasuu Network is a technology-focused initiative dedicated to making everyday business activities easier through accessible digital tools, practical technology solutions, and simplified business management experiences.
+            </p>
+            <p class="about-text" id="aboutIntro2">
+              Our goal is to help individuals and businesses embrace more organized, efficient, and accessible ways of managing their activities.
+            </p>
+          </div>
+
+          <!-- B. Our mission -->
+          <div class="about-block">
+            <h3 class="about-heading">Our Mission</h3>
+            <p class="about-text" id="aboutMission">
+              To make useful digital technology accessible, understandable, and practical for individuals, entrepreneurs, and businesses.
+            </p>
+          </div>
+
+          <!-- C. Our vision -->
+          <div class="about-block">
+            <h3 class="about-heading">Our Vision</h3>
+            <p class="about-text" id="aboutVision">
+              To contribute to a digitally connected business environment where managing information, organizing activities, and accessing useful technology becomes easier for everyone.
+            </p>
+          </div>
+
+          <!-- D. What we offer -->
+          <div class="about-block">
+            <h3 class="about-heading">What We Offer</h3>
+            <div class="service-grid">
+              <div class="service-card">
+                <h4>1. Business Record Management</h4>
+                <ul>
+                  <li>Simplified transaction entry.</li>
+                  <li>Organized daily business records.</li>
+                  <li>Financial summaries.</li>
+                  <li>Downloadable transaction reports.</li>
+                </ul>
+                <span class="service-status">Available in Kasuu App</span>
+              </div>
+
+              <div class="service-card">
+                <h4>2. Digital Business Solutions</h4>
+                <ul>
+                  <li>Business information presentation.</li>
+                  <li>Digital visibility.</li>
+                  <li>Online business identity.</li>
+                </ul>
+                <span class="service-status">Planned / Expanding</span>
+              </div>
+
+              <div class="service-card">
+                <h4>3. Technology and Digital Services</h4>
+                <ul>
+                  <li>Practical technology solutions.</li>
+                  <li>Digital productivity.</li>
+                  <li>Accessible technology experiences.</li>
+                </ul>
+                <span class="service-status">Planned / Expanding</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- E. Our philosophy -->
+          <div class="about-block">
+            <h3 class="about-heading">Our Philosophy</h3>
+            <blockquote class="philosophy-quote" id="aboutPhilosophyQuote">
+              “Technology should make everyday activities easier, not more complicated.”
+            </blockquote>
+            <p class="about-text" id="aboutPhilosophyText">
+              We focus on clear workflows, low-friction interfaces, and dependable record-keeping so business owners can spend less time wrestling with software and more time serving customers.
+            </p>
+          </div>
+
+          <!-- Terms & Conditions -->
+          <div class="about-block">
+            <h3 class="about-heading">Terms &amp; Conditions</h3>
+            <div class="terms-box" id="aboutTerms">
+              By accessing Kasuu Network tutorials and informational resources, you agree to use the materials for lawful business and educational purposes only. Tutorial content is provided as guidance and does not replace professional accounting, tax, or legal advice.
+            </div>
+          </div>
+
+          <!-- F. Contact and online presence -->
+          <div class="about-block">
+            <h3 class="about-heading">Contact &amp; Online Presence</h3>
+            <div id="contactList" class="contact-list"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- G. Footer -->
+    <footer class="site-footer">
+      &copy; <span id="copyrightYear"></span> Kasuu Network Inc. All Rights Reserved.
+    </footer>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+    import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
+
+    /* =====================================================================
+       9. Tutorial configuration array & Firebase Realtime Database setup
+       ===================================================================== */
+    const firebaseConfig = {
+      apiKey: "AIzaSyBXC0w8Zvxp97JgImFU9X0A7DtV9r2dPcs",
+      authDomain: "about-58de0.firebaseapp.com",
+      databaseURL: "https://about-58de0-default-rtdb.firebaseio.com/",
+      projectId: "about-58de0",
+      storageBucket: "about-58de0.firebasestorage.app",
+      messagingSenderId: "329688471391",
+      appId: "1:329688471391:web:97e1dc903a4501f3cf08ea"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const database = getDatabase(app);
+
+    const PATH_TUTORIALS = "tutorials";
+    const PATH_ABOUT = "aboutCompany";
+    const PATH_SETTINGS = "siteSettings";
+
+    const DEFAULT_CONTACTS = {
+      website: "",
+      email: "",
+      whatsapp: "",
+      youtube: "",
+      facebook: ""
+    };
+
+    const DEFAULT_TUTORIALS = [
+      {
+        id: "default-1",
+        title: "How to Create a Kasuu Business Record",
+        videoId: "YOUTUBE_VIDEO_ID_1",
+        description: "This tutorial demonstrates how to create a new business record, select registered items, enter transaction amounts, save individual transactions, and organize your daily business activities.",
+        category: "Getting Started",
+        order: 1
+      },
+      {
+        id: "default-2",
+        title: "How to Save Transaction History",
+        videoId: "YOUTUBE_VIDEO_ID_2",
+        description: "Learn how daily sales entries are grouped into date-based history files so you can review past activity without manual spreadsheets.",
+        category: "Record Management",
+        order: 2
+      },
+      {
+        id: "default-3",
+        title: "How to Generate Financial Reports",
+        videoId: "YOUTUBE_VIDEO_ID_3",
+        description: "Learn how to generate, verify, and export structured daily business financial reports for accounting and review.",
+        category: "Financial Reports",
+        order: 3
+      },
+      {
+        id: "default-4",
+        title: "How to Edit Transaction Records",
+        videoId: "YOUTUBE_VIDEO_ID_4",
+        description: "See how to correct item entries, update amounts, and keep a clear record of edits and timestamps.",
+        category: "Editing & Audit",
+        order: 4
+      }
+    ];
+
+    const elements = {
+      syncStatus: document.getElementById("syncStatus"),
+      groupTutorials: document.getElementById("groupTutorials"),
+      groupAbout: document.getElementById("groupAbout"),
+      btnToggleTutorials: document.getElementById("btnToggleTutorials"),
+      btnToggleAbout: document.getElementById("btnToggleAbout"),
+      tutorialSection: document.getElementById("tutorialSection"),
+      aboutSection: document.getElementById("aboutSection"),
+      searchInput: document.getElementById("tutorialSearchInput"),
+      clearSearchBtn: document.getElementById("clearSearchBtn"),
+      searchResults: document.getElementById("tutorialSearchResults"),
+      tutorialTitle: document.getElementById("tutorialTitle"),
+      tutorialCategory: document.getElementById("tutorialCategory"),
+      videoFrameWrap: document.getElementById("videoFrameWrap"),
+      youtubePlayerFrame: document.getElementById("youtubePlayerFrame"),
+      videoErrorBox: document.getElementById("videoErrorBox"),
+      videoErrorText: document.getElementById("videoErrorText"),
+      tutorialDescription: document.getElementById("tutorialDescription"),
+      tutorialCounter: document.getElementById("tutorialCounter"),
+      prevTutorialBtn: document.getElementById("prevTutorialBtn"),
+      nextTutorialBtn: document.getElementById("nextTutorialBtn"),
+      youtubeDestinationBtn: document.getElementById("youtubeDestinationBtn"),
+      aboutCompanyName: document.getElementById("aboutCompanyName"),
+      aboutSubtitle: document.getElementById("aboutSubtitle"),
+      aboutIntro1: document.getElementById("aboutIntro1"),
+      aboutIntro2: document.getElementById("aboutIntro2"),
+      aboutMission: document.getElementById("aboutMission"),
+      aboutVision: document.getElementById("aboutVision"),
+      aboutPhilosophyQuote: document.getElementById("aboutPhilosophyQuote"),
+      aboutPhilosophyText: document.getElementById("aboutPhilosophyText"),
+      aboutTerms: document.getElementById("aboutTerms"),
+      contactList: document.getElementById("contactList"),
+      copyrightYear: document.getElementById("copyrightYear")
+    };
+
+    const state = {
+      tutorials: DEFAULT_TUTORIALS.slice(),
+      youtubeDestinationUrl: "",
+      contacts: { ...DEFAULT_CONTACTS },
+      activeSection: null,
+      currentIndex: 0,
+      suggestionIndex: 0,
+      suggestionTimerId: null,
+      isUserTyping: false,
+      hasLoadedTutorials: false
+    };
+
+    function extractYouTubeId(rawValue) {
+      if (typeof rawValue !== "string") return "";
+      const trimmed = rawValue.trim();
+      if (!trimmed || trimmed.startsWith("YOUTUBE_VIDEO_ID_")) return "";
+
+      if (/^[A-Za-z0-9_-]{6,20}$/.test(trimmed)) {
+        return trimmed;
+      }
+
+      try {
+        const parsed = new URL(trimmed);
+        const host = parsed.hostname.toLowerCase();
+        if (host.includes("youtu.be")) {
+          const id = parsed.pathname.replace(/^\/+/, "").split("/")[0];
+          return /^[A-Za-z0-9_-]{6,20}$/.test(id) ? id : "";
+        }
+        if (host.includes("youtube.com")) {
+          const vParam = parsed.searchParams.get("v");
+          if (vParam && /^[A-Za-z0-9_-]{6,20}$/.test(vParam)) return vParam;
+          const parts = parsed.pathname.split("/").filter(Boolean);
+          const markerIdx = parts.findIndex((p) => p === "embed" || p === "shorts" || p === "live");
+          if (markerIdx !== -1 && parts[markerIdx + 1] && /^[A-Za-z0-9_-]{6,20}$/.test(parts[markerIdx + 1])) {
+            return parts[markerIdx + 1];
+          }
+        }
+      } catch (_) {
+        return "";
+      }
+      return "";
+    }
+
+    function isSafeExternalUrl(url) {
+      if (typeof url !== "string") return false;
+      const trimmed = url.trim();
+      if (!trimmed) return false;
+      try {
+        const parsed = new URL(trimmed);
+        return parsed.protocol === "https:" || parsed.protocol === "http:";
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function normalizeTutorials(rawVal) {
+      if (!rawVal || typeof rawVal !== "object") return [];
+      const entries = Array.isArray(rawVal)
+        ? rawVal.map((item, idx) => [String(idx), item])
+        : Object.entries(rawVal);
+
+      return entries
+        .filter(([, item]) => item && typeof item === "object")
+        .map(([key, item], idx) => {
+          const videoId = extractYouTubeId(item.videoId || item.url || item.youtubeUrl || "");
+          return {
+            id: key,
+            title: typeof item.title === "string" && item.title.trim() ? item.title.trim() : "Untitled Tutorial",
+            videoId,
+            description: typeof item.description === "string" ? item.description.trim() : "",
+            category: typeof item.category === "string" ? item.category.trim() : "",
+            order: typeof item.order === "number" ? item.order : (typeof item.updatedAt === "number" ? item.updatedAt : idx)
+          };
+        })
+        .sort((a, b) => a.order - b.order);
+    }
+
+    /* 14. Section expansion logic */
+    function setSectionState(sectionName) {
+      const nextSection = state.activeSection === sectionName ? null : sectionName;
+      state.activeSection = nextSection;
+
+      const isTutorialsOpen = nextSection === "tutorials";
+      const isAboutOpen = nextSection === "about";
+
+      elements.groupTutorials.classList.toggle("is-expanded", isTutorialsOpen);
+      elements.groupAbout.classList.toggle("is-expanded", isAboutOpen);
+
+      elements.tutorialSection.classList.toggle("is-open", isTutorialsOpen);
+      elements.aboutSection.classList.toggle("is-open", isAboutOpen);
+
+      elements.btnToggleTutorials.setAttribute("aria-expanded", String(isTutorialsOpen));
+      elements.btnToggleAbout.setAttribute("aria-expanded", String(isAboutOpen));
+
+      if (isTutorialsOpen) {
+        startSuggestionRotation();
+        loadTutorialAt(state.currentIndex);
+      } else {
+        stopSuggestionRotation();
+        stopVideoPlayback();
+        closeSearchResults();
+      }
+    }
+
+    /* 11. Dynamic suggestions */
+    function updateSuggestionPlaceholder() {
+      if (!state.tutorials.length) {
+        elements.searchInput.placeholder = "No tutorials published yet";
+        return;
+      }
+      const safeIdx = state.suggestionIndex % state.tutorials.length;
+      elements.searchInput.placeholder = state.tutorials[safeIdx].title || "Tutorial";
+    }
+
+    function startSuggestionRotation() {
+      stopSuggestionRotation();
+      if (state.isUserTyping || elements.searchInput.value.trim().length > 0) return;
+      if (state.tutorials.length <= 1) {
+        updateSuggestionPlaceholder();
+        return;
+      }
+      updateSuggestionPlaceholder();
+      state.suggestionTimerId = window.setInterval(() => {
+        if (state.isUserTyping || elements.searchInput.value.trim().length > 0) {
+          stopSuggestionRotation();
+          return;
+        }
+        state.suggestionIndex = (state.suggestionIndex + 1) % state.tutorials.length;
+        updateSuggestionPlaceholder();
+      }, 3500);
+    }
+
+    function stopSuggestionRotation() {
+      if (state.suggestionTimerId !== null) {
+        window.clearInterval(state.suggestionTimerId);
+        state.suggestionTimerId = null;
+      }
+    }
+
+    /* 10. Tutorial search */
+    function closeSearchResults() {
+      elements.searchResults.classList.remove("is-open");
+      elements.searchResults.innerHTML = "";
+    }
+
+    function renderSearchResults(query) {
+      const normalized = query.trim().toLowerCase();
+      elements.clearSearchBtn.classList.toggle("is-visible", query.length > 0);
+
+      if (!normalized) {
+        closeSearchResults();
+        if (!state.isUserTyping && state.activeSection === "tutorials") {
+          startSuggestionRotation();
+        }
+        return;
+      }
+
+      stopSuggestionRotation();
+
+      const matches = [];
+      for (let i = 0; i < state.tutorials.length; i += 1) {
+        const item = state.tutorials[i];
+        const haystack = [item.title, item.description, item.category].join(" ").toLowerCase();
+        if (haystack.includes(normalized)) {
+          matches.push(i);
+        }
+      }
+
+      elements.searchResults.innerHTML = "";
+      if (!matches.length) {
+        const emptyEl = document.createElement("div");
+        emptyEl.className = "search-empty";
+        emptyEl.textContent = `No tutorials matched "${query.trim()}".`;
+        elements.searchResults.appendChild(emptyEl);
+        elements.searchResults.classList.add("is-open");
+        return;
+      }
+
+      const fragment = document.createDocumentFragment();
+      for (const tutorialIndex of matches) {
+        const item = state.tutorials[tutorialIndex];
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "search-result-item" + (tutorialIndex === state.currentIndex ? " is-selected" : "");
+        btn.setAttribute("role", "option");
+        btn.dataset.index = String(tutorialIndex);
+
+        const titleSpan = document.createElement("span");
+        titleSpan.className = "search-result-title";
+        titleSpan.textContent = item.title;
+
+        const metaSpan = document.createElement("span");
+        metaSpan.className = "search-result-meta";
+        metaSpan.textContent = item.category ? `Category: ${item.category}` : "Tutorial";
+
+        btn.appendChild(titleSpan);
+        btn.appendChild(metaSpan);
+        fragment.appendChild(btn);
+      }
+
+      elements.searchResults.appendChild(fragment);
+      elements.searchResults.classList.add("is-open");
+    }
+
+    function clearSearch() {
+      elements.searchInput.value = "";
+      state.isUserTyping = false;
+      elements.clearSearchBtn.classList.remove("is-visible");
+      closeSearchResults();
+      if (state.activeSection === "tutorials") {
+        startSuggestionRotation();
+      }
+    }
+
+    /* 12. Video loading */
+    function stopVideoPlayback() {
+      elements.youtubePlayerFrame.removeAttribute("src");
+    }
+
+    function showVideoError(message) {
+      stopVideoPlayback();
+      elements.videoErrorText.textContent = message;
+      elements.videoErrorBox.classList.add("is-visible");
+    }
+
+    function hideVideoError() {
+      elements.videoErrorBox.classList.remove("is-visible");
+    }
+
+    function loadTutorialAt(index) {
+      if (!state.tutorials.length) {
+        state.currentIndex = 0;
+        elements.tutorialTitle.firstChild.nodeValue = "No tutorials available ";
+        elements.tutorialCategory.textContent = "";
+        elements.tutorialDescription.textContent = "No tutorials have been published yet.";
+        elements.tutorialCounter.textContent = "0 of 0 tutorials";
+        elements.prevTutorialBtn.disabled = true;
+        elements.nextTutorialBtn.disabled = true;
+        showVideoError("No tutorials are currently published.");
+        return;
+      }
+
+      const clampedIndex = Math.max(0, Math.min(index, state.tutorials.length - 1));
+      state.currentIndex = clampedIndex;
+      const current = state.tutorials[clampedIndex];
+
+      elements.tutorialTitle.firstChild.nodeValue = (current.title || "Untitled Tutorial") + " ";
+      elements.tutorialCategory.textContent = current.category ? `Category: ${current.category}` : "";
+      elements.tutorialDescription.textContent = current.description || "Description not available for this tutorial.";
+      elements.tutorialCounter.textContent = `${clampedIndex + 1} of ${state.tutorials.length} tutorials`;
+
+      elements.prevTutorialBtn.disabled = clampedIndex <= 0;
+      elements.nextTutorialBtn.disabled = clampedIndex >= state.tutorials.length - 1;
+
+      if (!current.videoId) {
+        showVideoError("Tutorial video ID or URL is missing or invalid.");
+        return;
+      }
+
+      hideVideoError();
+      const params = new URLSearchParams({
+        autoplay: "0",
+        rel: "0",
+        modestbranding: "1",
+        playsinline: "1"
+      });
+      elements.youtubePlayerFrame.src =
+        `https://www.youtube-nocookie.com/embed/${encodeURIComponent(current.videoId)}?${params.toString()}`;
+    }
+
+    function goToPreviousTutorial() {
+      if (state.currentIndex > 0) {
+        loadTutorialAt(state.currentIndex - 1);
+      }
+    }
+
+    function goToNextTutorial() {
+      if (state.currentIndex < state.tutorials.length - 1) {
+        loadTutorialAt(state.currentIndex + 1);
+      }
+    }
+
+    /* 15. External link handling & About rendering */
+    function openExternalUrl(url) {
+      if (!isSafeExternalUrl(url)) {
+        elements.videoErrorText.textContent = "External YouTube destination URL is not configured yet.";
+        elements.videoErrorBox.classList.add("is-visible");
+        return;
+      }
+      const trimmed = url.trim();
+      const opened = window.open(trimmed, "_blank", "noopener,noreferrer");
+      if (!opened) {
+        window.location.href = trimmed;
+      }
+    }
+
+    function renderContacts() {
+      const entries = [
+        { label: "Website", value: state.contacts.website },
+        { label: "Email", value: state.contacts.email, href: state.contacts.email ? `mailto:${state.contacts.email.trim()}` : "" },
+        { label: "WhatsApp", value: state.contacts.whatsapp },
+        { label: "YouTube", value: state.contacts.youtube },
+        { label: "Facebook", value: state.contacts.facebook }
+      ];
+
+      elements.contactList.innerHTML = "";
+      let renderedCount = 0;
+
+      for (const entry of entries) {
+        const rawValue = typeof entry.value === "string" ? entry.value.trim() : "";
+        if (!rawValue) continue;
+
+        if (entry.label === "Email") {
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(rawValue)) continue;
+        } else if (!isSafeExternalUrl(rawValue)) {
+          continue;
+        }
+
+        const row = document.createElement("div");
+        row.className = "contact-item";
+
+        const labelSpan = document.createElement("span");
+        labelSpan.className = "contact-label";
+        labelSpan.textContent = `${entry.label}:`;
+
+        const anchor = document.createElement("a");
+        anchor.className = "contact-link";
+        anchor.href = entry.href || rawValue;
+        anchor.textContent = rawValue;
+        if (entry.label !== "Email") {
+          anchor.target = "_blank";
+          anchor.rel = "noopener noreferrer";
+        }
+
+        row.appendChild(labelSpan);
+        row.appendChild(anchor);
+        elements.contactList.appendChild(row);
+        renderedCount += 1;
+      }
+
+      if (!renderedCount) {
+        const note = document.createElement("p");
+        note.className = "about-text";
+        note.textContent = "Official contact channels will be published here once configured.";
+        elements.contactList.appendChild(note);
+      }
+    }
+
+    function applyAboutData(rawAbout) {
+      if (!rawAbout || typeof rawAbout !== "object") return;
+      if (typeof rawAbout.companyName === "string" && rawAbout.companyName.trim()) {
+        elements.aboutCompanyName.textContent = rawAbout.companyName.trim();
+      }
+      if (typeof rawAbout.subtitle === "string" && rawAbout.subtitle.trim()) {
+        elements.aboutSubtitle.textContent = rawAbout.subtitle.trim();
+      }
+      if (typeof rawAbout.introPrimary === "string" && rawAbout.introPrimary.trim()) {
+        elements.aboutIntro1.textContent = rawAbout.introPrimary.trim();
+      }
+      if (typeof rawAbout.introSecondary === "string" && rawAbout.introSecondary.trim()) {
+        elements.aboutIntro2.textContent = rawAbout.introSecondary.trim();
+      }
+      if (typeof rawAbout.mission === "string" && rawAbout.mission.trim()) {
+        elements.aboutMission.textContent = rawAbout.mission.trim();
+      }
+      if (typeof rawAbout.vision === "string" && rawAbout.vision.trim()) {
+        elements.aboutVision.textContent = rawAbout.vision.trim();
+      }
+      if (typeof rawAbout.philosophyQuote === "string" && rawAbout.philosophyQuote.trim()) {
+        elements.aboutPhilosophyQuote.textContent = rawAbout.philosophyQuote.trim();
+      }
+      if (typeof rawAbout.philosophyText === "string" && rawAbout.philosophyText.trim()) {
+        elements.aboutPhilosophyText.textContent = rawAbout.philosophyText.trim();
+      }
+      if (typeof rawAbout.termsAndConditions === "string" && rawAbout.termsAndConditions.trim()) {
+        elements.aboutTerms.textContent = rawAbout.termsAndConditions.trim();
+      }
+      if (rawAbout.contacts && typeof rawAbout.contacts === "object") {
+        state.contacts = {
+          website: typeof rawAbout.contacts.website === "string" ? rawAbout.contacts.website : "",
+          email: typeof rawAbout.contacts.email === "string" ? rawAbout.contacts.email : "",
+          whatsapp: typeof rawAbout.contacts.whatsapp === "string" ? rawAbout.contacts.whatsapp : "",
+          youtube: typeof rawAbout.contacts.youtube === "string" ? rawAbout.contacts.youtube : "",
+          facebook: typeof rawAbout.contacts.facebook === "string" ? rawAbout.contacts.facebook : ""
+        };
+        renderContacts();
+      }
+    }
+
+    /* Firebase listeners */
+    function initFirebaseListeners() {
+      onValue(
+        ref(database, PATH_TUTORIALS),
+        (snapshot) => {
+          const val = snapshot.val();
+          const parsed = normalizeTutorials(val);
+          state.tutorials = parsed.length ? parsed : (val ? [] : DEFAULT_TUTORIALS.slice());
+          state.hasLoadedTutorials = true;
+          elements.syncStatus.textContent = "Live updates connected";
+
+          if (state.currentIndex >= state.tutorials.length) {
+            state.currentIndex = 0;
+          }
+          updateSuggestionPlaceholder();
+          if (state.activeSection === "tutorials") {
+            loadTutorialAt(state.currentIndex);
+          }
+        },
+        () => {
+          state.hasLoadedTutorials = true;
+          elements.syncStatus.textContent = "Offline fallback active";
+        }
+      );
+
+      onValue(ref(database, PATH_ABOUT), (snapshot) => {
+        applyAboutData(snapshot.val());
+      });
+
+      onValue(ref(database, PATH_SETTINGS), (snapshot) => {
+        const val = snapshot.val();
+        if (val && typeof val.youtubeDestinationUrl === "string") {
+          state.youtubeDestinationUrl = val.youtubeDestinationUrl.trim();
+        }
+      });
+    }
+
+    function bindEvents() {
+      elements.btnToggleTutorials.addEventListener("click", () => setSectionState("tutorials"));
+      elements.btnToggleAbout.addEventListener("click", () => setSectionState("about"));
+
+      elements.searchInput.addEventListener("input", (event) => {
+        state.isUserTyping = event.target.value.length > 0;
+        renderSearchResults(event.target.value);
+      });
+
+      elements.searchInput.addEventListener("focus", () => {
+        stopSuggestionRotation();
+        if (elements.searchInput.value.trim().length > 0) {
+          renderSearchResults(elements.searchInput.value);
+        }
+      });
+
+      elements.searchInput.addEventListener("blur", () => {
+        if (elements.searchInput.value.trim().length === 0) {
+          state.isUserTyping = false;
+          if (state.activeSection === "tutorials") {
+            startSuggestionRotation();
+          }
+        }
+      });
+
+      elements.clearSearchBtn.addEventListener("click", clearSearch);
+
+      elements.searchResults.addEventListener("click", (event) => {
+        const target = event.target.closest(".search-result-item");
+        if (!target) return;
+        const idx = Number(target.dataset.index);
+        if (!Number.isInteger(idx)) return;
+        loadTutorialAt(idx);
+        closeSearchResults();
+      });
+
+      document.addEventListener("click", (event) => {
+        if (!event.target.closest(".search-wrapper")) {
+          closeSearchResults();
+        }
+      });
+
+      elements.prevTutorialBtn.addEventListener("click", goToPreviousTutorial);
+      elements.nextTutorialBtn.addEventListener("click", goToNextTutorial);
+
+      elements.youtubeDestinationBtn.addEventListener("click", () => {
+        openExternalUrl(state.youtubeDestinationUrl);
+      });
+
+      elements.youtubePlayerFrame.addEventListener("error", () => {
+        showVideoError("The embedded YouTube player could not load this video.");
+      });
+    }
+
+    function init() {
+      elements.copyrightYear.textContent = String(new Date().getFullYear());
+      renderContacts();
+      updateSuggestionPlaceholder();
+      bindEvents();
+      initFirebaseListeners();
+    }
+
+    init();
+  </script>
+</body>
+</html>
